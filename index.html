@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gia đình bé nui</title>
+    <link rel="icon" type="image/png" href="https://i.postimg.cc/qvjz8QFW/Logo.png" />
+    <link rel="stylesheet" href="style/style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Pacifico&family=Poppins:wght@400;600&display=swap"
+        rel="stylesheet" />
+
+</head>
+
+<body>
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <div class="intro-overlay" id="introOverlay">
+        <svg class="intro-heart" viewBox="-2 -2 36 34">
+            <defs>
+                <clipPath id="heartClip">
+                    <path
+                        d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2c6.5-9.3,16-11.8,16-21.2C32,3.8,28.2,0,23.6,0z" />
+                </clipPath>
+            </defs>
+            <path class="intro-heart-outline"
+                d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2c6.5-9.3,16-11.8,16-21.2C32,3.8,28.2,0,23.6,0z" />
+            <rect id="introHeartFill" class="intro-heart-fill" x="0" y="30" width="32" height="30"
+                clip-path="url(#heartClip)" />
+        </svg>
+        <button class="hold-btn" id="holdBtn">Bechus nhấn giữ nè</button>
+    </div>
+
+    <div class="container">
+        <h1 class="title">Chúng ta đã ở bên nhau</h1>
+
+        <div class="people">
+            <div class="person">
+                <div class="avatar"><img src="style/img/boy.jpg" alt="boy"></div>
+                <p class="person-name" id="boyName">Love me</p>
+            </div>
+
+            <div class="counter">
+                <div class="heart-icon">&#10084;</div>
+                <div class="days" id="days">0</div>
+                <p class="days-label">Ngày rùi nè..</p>
+            </div>
+
+            <div class="person">
+                <div class="avatar"><img src="style/img/girl.jpg" alt="girl"></div>
+                <p class="person-name" id="girlName">Love you</p>
+            </div>
+        </div>
+
+        <div class="time-box">
+            <div class="time-unit">
+                <span id="hours">00</span>
+            </div>
+            <span class="colon">:</span>
+            <div class="time-unit">
+                <span id="minutes">00</span>
+            </div>
+            <span class="colon">:</span>
+            <div class="time-unit">
+                <span id="seconds">00</span>
+            </div>
+        </div>
+
+        <button class="photo-btn" id="photoBtn">Kỷ niệm</button>
+    </div>
+
+    <div class="memories-view" id="memoriesView">
+        <div class="memories-info">
+            <p class="memories-hint">Bechus nhấn vào máy ảnh nho để<br>xem tình iu của chúng mình nè</p>
+            <img class="memories-gif" src="https://i.pinimg.com/originals/ed/8f/61/ed8f61564a46f4b492490cef7326440a.gif"
+                alt="cute gif">
+            <div class="memories-controls">
+                <button class="icon-btn camera-btn" id="cameraBtn"><img src="style/img/camera.png" alt="camera"
+                        style="width:36px;height:36px;object-fit:contain;"></button>
+                <button class="icon-btn back-btn" id="backBtn">&#8617;</button>
+            </div>
+        </div>
+
+        <div class="polaroid" id="polaroid">
+            <img id="memoryImg" src="" alt="memory">
+        </div>
+    </div>
+
+    <div class="lightbox" id="lightbox">
+        <img id="lightboxImg" src="" alt="memory full">
+    </div>
+
+    <script src="style/script.js"></script>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+</body>
+
+</html>
